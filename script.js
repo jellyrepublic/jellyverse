@@ -27,35 +27,51 @@ function closeSidebar() {
 }
 
 
-// SIDEBAR BUTTONS
+// SIDEBAR CONTROLS
 
-openMenu.addEventListener("click", openSidebar);
+if (openMenu) {
+    openMenu.addEventListener("click", openSidebar);
+}
 
-closeMenu.addEventListener("click", closeSidebar);
+if (closeMenu) {
+    closeMenu.addEventListener("click", closeSidebar);
+}
 
-bottomClose.addEventListener("click", closeSidebar);
+if (bottomClose) {
+    bottomClose.addEventListener("click", closeSidebar);
+}
 
-overlay.addEventListener("click", closeSidebar);
+if (overlay) {
+    overlay.addEventListener("click", closeSidebar);
+}
 
 
 // PAGE NAVIGATION
 
 function showPage(pageId, updateHistory = true) {
 
+    let selectedPage = document.getElementById(pageId);
+
+    // If page does not exist, return to Home
+
+    if (!selectedPage || !selectedPage.classList.contains("page")) {
+        pageId = "home";
+        selectedPage = document.getElementById("home");
+    }
+
+    // Hide all pages
+
     pages.forEach(page => {
         page.classList.remove("active");
     });
 
-    const selectedPage = document.getElementById(pageId);
+    // Show selected page
 
     if (selectedPage) {
         selectedPage.classList.add("active");
-    } else {
-        pageId = "home";
-        document.getElementById("home").classList.add("active");
     }
 
-    // Highlight current sidebar section
+    // Highlight selected sidebar button
 
     document.querySelectorAll(".sidebar-nav button").forEach(button => {
 
@@ -66,7 +82,11 @@ function showPage(pageId, updateHistory = true) {
 
     });
 
+    // Close sidebar
+
     closeSidebar();
+
+    // Scroll to top
 
     window.scrollTo({
         top: 0,
@@ -94,9 +114,7 @@ document.querySelectorAll("[data-page]").forEach(button => {
 
         event.preventDefault();
 
-        const pageId = this.dataset.page;
-
-        showPage(pageId);
+        showPage(this.dataset.page);
 
     });
 
@@ -116,13 +134,19 @@ window.addEventListener("popstate", function() {
 
 // INITIAL PAGE
 
-window.addEventListener("DOMContentLoaded", function() {
+function loadInitialPage() {
 
     const pageId = location.hash.substring(1) || "home";
 
     showPage(pageId, false);
 
-});
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadInitialPage);
+} else {
+    loadInitialPage();
+}
 
 
 // ESCAPE KEY CLOSES SIDEBAR
