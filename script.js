@@ -1,58 +1,46 @@
-// JELLYVERSE PAGE NAVIGATION
 
 const pages = document.querySelectorAll(".page");
 
-function showPage(pageId) {
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("sidebarOverlay");
 
-    pages.forEach(page => {
-        page.classList.remove("active");
-    });
+const openMenu = document.getElementById("openMenu");
+const closeMenu = document.getElementById("closeMenu");
+const bottomClose = document.getElementById("sidebarCloseBottom");
 
-    const selectedPage = document.getElementById(pageId);
 
-    if (selectedPage) {
-        selectedPage.classList.add("active");
-    }
+// OPEN SIDEBAR
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-    history.pushState(
-        { page: pageId },
-        "",
-        "#" + pageId
-    );
+function openSidebar() {
+    sidebar.classList.add("open");
+    overlay.classList.add("show");
+    document.body.classList.add("sidebar-open");
 }
 
 
-// ALL NAVIGATION BUTTONS
+// CLOSE SIDEBAR
 
-document.querySelectorAll("[data-page]").forEach(button => {
-
-    button.addEventListener("click", function() {
-
-        const pageId = this.getAttribute("data-page");
-
-        showPage(pageId);
-
-    });
-
-});
+function closeSidebar() {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+    document.body.classList.remove("sidebar-open");
+}
 
 
-// BROWSER BACK BUTTON
+// SIDEBAR BUTTONS
 
-window.addEventListener("popstate", function() {
+openMenu.addEventListener("click", openSidebar);
 
-    const pageId = location.hash.replace("#", "") || "home";
+closeMenu.addEventListener("click", closeSidebar);
 
-    showPageWithoutHistory(pageId);
+bottomClose.addEventListener("click", closeSidebar);
 
-});
+overlay.addEventListener("click", closeSidebar);
 
-function showPageWithoutHistory(pageId) {
+
+// PAGE NAVIGATION
+
+function showPage(pageId, updateHistory = true) {
 
     pages.forEach(page => {
         page.classList.remove("active");
@@ -63,19 +51,86 @@ function showPageWithoutHistory(pageId) {
     if (selectedPage) {
         selectedPage.classList.add("active");
     } else {
+        pageId = "home";
         document.getElementById("home").classList.add("active");
     }
 
-    window.scrollTo(0, 0);
+    // Highlight current sidebar section
+
+    document.querySelectorAll(".sidebar-nav button").forEach(button => {
+
+        button.classList.toggle(
+            "selected",
+            button.dataset.page === pageId
+        );
+
+    });
+
+    closeSidebar();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    // Update browser URL
+
+    if (updateHistory) {
+        history.pushState(
+            { page: pageId },
+            "",
+            "#" + pageId
+        );
+    }
+
 }
 
 
-// OPEN CORRECT PAGE WHEN WEBSITE LOADS
+// NAVIGATION BUTTONS
 
-window.addEventListener("load", function() {
+document.querySelectorAll("[data-page]").forEach(button => {
 
-    const pageId = location.hash.replace("#", "") || "home";
+    button.addEventListener("click", function(event) {
 
-    showPageWithoutHistory(pageId);
+        event.preventDefault();
+
+        const pageId = this.dataset.page;
+
+        showPage(pageId);
+
+    });
+
+});
+
+
+// BROWSER BACK AND FORWARD
+
+window.addEventListener("popstate", function() {
+
+    const pageId = location.hash.substring(1) || "home";
+
+    showPage(pageId, false);
+
+});
+
+
+// INITIAL PAGE
+
+window.addEventListener("DOMContentLoaded", function() {
+
+    const pageId = location.hash.substring(1) || "home";
+
+    showPage(pageId, false);
+
+});
+
+
+// ESCAPE KEY CLOSES SIDEBAR
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeSidebar();
+    }
 
 });
