@@ -462,64 +462,6 @@ main {
     transform: translateY(-2px);
 }
 
-/* COMMUNITY */
-
-.community-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.community-card {
-    padding: 14px;
-    border: 1px solid #eeebf0;
-    border-radius: 18px;
-    background: white;
-    box-shadow: 0 6px 16px rgba(50, 35, 70, .07);
-}
-
-.community-card h4 {
-    font-size: 11px;
-    margin-bottom: 12px;
-}
-
-.community-card p {
-    font-size: 10px;
-    color: #85818c;
-}
-
-.empty-state {
-    min-height: 90px;
-    border-radius: 18px;
-    background: #f8f7fa;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 12px;
-    text-align: center;
-}
-
-.empty-state span,
-.large-empty > span {
-    color: #c4afe8;
-    font-size: 22px;
-    margin-bottom: 8px;
-}
-
-.empty-state p {
-    font-size: 9px;
-    color: #96919c;
-}
-
-.community-card a {
-    display: inline-block;
-    margin-top: 8px;
-    color: var(--purple);
-    font-size: 9px;
-    font-weight: 600;
-}
-
 /* INNER PAGES */
 
 .page-heading {
@@ -589,6 +531,32 @@ main {
     font-size: 10px;
     line-height: 1.8;
     color: #918b97;
+}
+
+/* ADMIN DASHBOARD */
+
+#admin .community-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+#admin .community-card {
+    padding: 18px;
+    border: 1px solid #eeebf0;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 6px 16px rgba(50, 35, 70, .07);
+}
+
+#admin .community-card h4 {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+#admin .community-card p {
+    font-size: 11px;
+    color: #85818c;
 }
 
 /* FOOTER */
@@ -695,22 +663,6 @@ footer small {
         padding: 9px 18px;
     }
 
-    .community-grid {
-        gap: 12px;
-    }
-
-    .community-card {
-        padding: 12px;
-    }
-
-    .community-card h4 {
-        font-size: 10px;
-    }
-
-    .empty-state {
-        min-height: 90px;
-    }
-
     .games-page-grid .game-cover {
         height: 100px;
         margin: 12px 12px 8px;
@@ -718,6 +670,10 @@ footer small {
 
     .page-heading h1 {
         font-size: 23px;
+    }
+
+    #admin .community-grid {
+        grid-template-columns: 1fr;
     }
 }
 
