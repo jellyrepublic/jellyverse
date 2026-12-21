@@ -9,7 +9,7 @@ const closeMenu = document.getElementById("closeMenu");
 const bottomClose = document.getElementById("sidebarCloseBottom");
 
 
-// OPEN SIDEBAR
+// SIDEBAR
 
 function openSidebar() {
     sidebar.classList.add("open");
@@ -17,33 +17,16 @@ function openSidebar() {
     document.body.classList.add("sidebar-open");
 }
 
-
-// CLOSE SIDEBAR
-
 function closeSidebar() {
     sidebar.classList.remove("open");
     overlay.classList.remove("show");
     document.body.classList.remove("sidebar-open");
 }
 
-
-// SIDEBAR CONTROLS
-
-if (openMenu) {
-    openMenu.addEventListener("click", openSidebar);
-}
-
-if (closeMenu) {
-    closeMenu.addEventListener("click", closeSidebar);
-}
-
-if (bottomClose) {
-    bottomClose.addEventListener("click", closeSidebar);
-}
-
-if (overlay) {
-    overlay.addEventListener("click", closeSidebar);
-}
+if (openMenu) openMenu.addEventListener("click", openSidebar);
+if (closeMenu) closeMenu.addEventListener("click", closeSidebar);
+if (bottomClose) bottomClose.addEventListener("click", closeSidebar);
+if (overlay) overlay.addEventListener("click", closeSidebar);
 
 
 // PAGE NAVIGATION
@@ -52,48 +35,32 @@ function showPage(pageId, updateHistory = true) {
 
     let selectedPage = document.getElementById(pageId);
 
-    // If page does not exist, return to Home
-
     if (!selectedPage || !selectedPage.classList.contains("page")) {
         pageId = "home";
         selectedPage = document.getElementById("home");
     }
 
-    // Hide all pages
-
     pages.forEach(page => {
         page.classList.remove("active");
     });
-
-    // Show selected page
 
     if (selectedPage) {
         selectedPage.classList.add("active");
     }
 
-    // Highlight selected sidebar button
-
     document.querySelectorAll(".sidebar-nav button").forEach(button => {
-
         button.classList.toggle(
             "selected",
             button.dataset.page === pageId
         );
-
     });
 
-    // Close sidebar
-
     closeSidebar();
-
-    // Scroll to top
 
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
-
-    // Update browser URL
 
     if (updateHistory) {
         history.pushState(
@@ -102,15 +69,14 @@ function showPage(pageId, updateHistory = true) {
             "#" + pageId
         );
     }
-
 }
 
 
-// NAVIGATION BUTTONS
+// NAVIGATION BUTTONS AND CARDS
 
-document.querySelectorAll("[data-page]").forEach(button => {
+document.querySelectorAll("[data-page]").forEach(element => {
 
-    button.addEventListener("click", function(event) {
+    element.addEventListener("click", function(event) {
 
         event.preventDefault();
 
@@ -121,7 +87,28 @@ document.querySelectorAll("[data-page]").forEach(button => {
 });
 
 
-// BROWSER BACK AND FORWARD
+// KEYBOARD SUPPORT FOR CLICKABLE CARDS
+
+document.querySelectorAll(
+    '.community-card[role="button"]'
+).forEach(card => {
+
+    card.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter" || event.key === " ") {
+
+            event.preventDefault();
+
+            showPage(this.dataset.page);
+
+        }
+
+    });
+
+});
+
+
+// BACK AND FORWARD BUTTONS
 
 window.addEventListener("popstate", function() {
 
@@ -143,13 +130,20 @@ function loadInitialPage() {
 }
 
 if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", loadInitialPage);
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        loadInitialPage
+    );
+
 } else {
+
     loadInitialPage();
+
 }
 
 
-// ESCAPE KEY CLOSES SIDEBAR
+// ESCAPE KEY
 
 document.addEventListener("keydown", function(event) {
 
