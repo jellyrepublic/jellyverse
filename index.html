@@ -1,17 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>The Jellyverse | Pakistan Jellies</title>
+
     <link rel="stylesheet" href="style.css">
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
 <!-- NAVBAR -->
 <header class="navbar">
+
     <div class="nav-left">
+
         <button class="menu-icon" id="openMenu">☰</button>
 
         <div class="logo">
@@ -21,21 +28,26 @@
                 <h3>JELLYVERSE</h3>
             </div>
         </div>
+
     </div>
 
     <div class="nav-right">
         <button class="language active">English</button>
         <button class="language">اردو</button>
     </div>
+
 </header>
+
 
 <!-- SIDEBAR OVERLAY -->
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
 
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
 
     <div class="sidebar-header">
+
         <div class="logo">
             <span class="logo-icon">🌸</span>
             <div>
@@ -45,6 +57,7 @@
         </div>
 
         <button id="closeMenu" class="close-menu">×</button>
+
     </div>
 
     <nav class="sidebar-nav">
@@ -72,141 +85,85 @@
     </nav>
 
     <div class="sidebar-bottom">
+
         <p>PLAY • VOTE • CELEBRATE</p>
-        <button id="sidebarCloseBottom">◧ &nbsp; Close sidebar</button>
+
+        <button id="sidebarCloseBottom">
+            ◧ &nbsp; Close sidebar
+        </button>
+
     </div>
 
 </aside>
 
+
 <main>
 
-    <!-- HOME PAGE -->
-    <section id="home" class="page active">
 
-        <div class="hero">
+<!-- ================================= -->
+<!-- HOME PAGE -->
+<!-- ================================= -->
 
-            <div class="hero-content">
+<section id="home" class="page active">
 
-                <span class="eyebrow">PAKISTAN JELLIES</span>
+    <div class="hero">
 
-                <h1>WELCOME TO THE<br>JELLYVERSE</h1>
+        <div class="hero-content">
 
-                <p>
-                    One Jelly. Countless Memories.
-                    Endless Reasons to Celebrate.
-                </p>
+            <span class="eyebrow">PAKISTAN JELLIES</span>
 
-                <button class="explore-btn" data-page="games">
-                    EXPLORE THE JELLYVERSE →
-                </button>
+            <h1>WELCOME TO THE<br>JELLYVERSE</h1>
 
-                <div class="hero-footer">
-                    PLAY • VOTE • CELEBRATE
-                </div>
+            <p>
+                One Jelly. Countless Memories.
+                Endless Reasons to Celebrate.
+            </p>
 
-            </div>
+            <button class="explore-btn" data-page="games">
+                EXPLORE THE JELLYVERSE →
+            </button>
 
-            <div class="hero-image">
-                <img src="./boom-hero.jpg" alt="Boom Tharatorn">
+            <div class="hero-footer">
+                PLAY • VOTE • CELEBRATE
             </div>
 
         </div>
 
-        <!-- INTRODUCTION -->
-        <section class="welcome">
+        <div class="hero-image">
+            <img src="./boom-hero.jpg" alt="Boom Tharatorn">
+        </div>
 
-            <h2>Hello, Jellies!</h2>
+    </div>
 
-            <p>
-                Welcome to the Jellyverse, a little corner of the internet
-                created by Pakistan Jellies to celebrate Jelly through games,
-                memories, creativity and community.
-            </p>
 
-        </section>
+    <!-- INTRODUCTION -->
 
-        <!-- FEATURED GAMES -->
-        <section class="content-section">
+    <section class="welcome">
 
-            <h3 class="section-title">Featured games</h3>
+        <h2>Hello, Jellies!</h2>
 
-            <div class="game-grid">
-
-                <div class="game-card">
-
-                    <div class="game-cover lavender-cover">
-                        <span>?</span>
-                    </div>
-
-                    <div class="game-info">
-
-                        <h3>Guess the Jelly</h3>
-
-                        <p>
-                            Look at the picture or clip and name the character
-                            and the project it comes from.
-                        </p>
-
-                        <button class="pink-btn" data-page="guess">
-                            Play now
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <div class="game-card">
-
-                    <div class="game-cover pink-cover">
-                        <span class="choice-a">A</span>
-                        <span class="choice-b">B</span>
-                    </div>
-
-                    <div class="game-info">
-
-                        <h3>This or That</h3>
-
-                        <p>
-                            Two looks, two moments, one choice.
-                            Choose your favourite!
-                        </p>
-
-                        <button class="pink-btn" data-page="thisorthat">
-                            Vote now
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
+        <p>
+            Welcome to the Jellyverse, a little corner of the internet
+            created by Pakistan Jellies to celebrate Jelly through games,
+            memories, creativity and community.
+        </p>
 
     </section>
 
-    <!-- GAMES PAGE -->
-    <section id="games" class="page">
 
-        <div class="page-heading">
+    <!-- FEATURED GAMES -->
 
-            <span>PLAY • VOTE • CELEBRATE</span>
+    <section class="content-section">
 
-            <h1>Games</h1>
+        <h3 class="section-title">Featured games</h3>
 
-            <p>Pick a game and have fun with your fellow Jellies!</p>
-
-        </div>
-
-        <div class="game-grid games-page-grid">
+        <div class="game-grid">
 
             <div class="game-card">
 
                 <div class="game-cover lavender-cover">
                     <span>?</span>
                 </div>
-
-                <div class="status-bar">0 open now</div>
 
                 <div class="game-info">
 
@@ -225,14 +182,13 @@
 
             </div>
 
+
             <div class="game-card">
 
                 <div class="game-cover pink-cover">
                     <span class="choice-a">A</span>
                     <span class="choice-b">B</span>
                 </div>
-
-                <div class="status-bar">0 open now</div>
 
                 <div class="game-info">
 
@@ -255,144 +211,397 @@
 
     </section>
 
-    <!-- THIS OR THAT PAGE -->
-    <section id="thisorthat" class="page">
+</section>
 
-        <div class="page-heading">
 
-            <span>Games</span>
+<!-- ================================= -->
+<!-- GAMES PAGE -->
+<!-- ================================= -->
 
-            <h1>This or That</h1>
+<section id="games" class="page">
 
-            <p>Choose your favourite in each round.</p>
+    <div class="page-heading">
 
-        </div>
+        <span>PLAY • VOTE • CELEBRATE</span>
 
-        <section class="empty-section">
+        <h1>Games</h1>
 
-            <h3>Voting rounds</h3>
+        <p>Pick a game and have fun with your fellow Jellies!</p>
 
-            <div class="large-empty">
+    </div>
 
-                <span>♟</span>
 
-                <h4>No voting rounds yet</h4>
+    <div class="game-grid games-page-grid">
 
-                <p>When a new round opens you can vote here.</p>
+        <div class="game-card">
+
+            <div class="game-cover lavender-cover">
+                <span>?</span>
+            </div>
+
+            <div class="status-bar">Coming soon</div>
+
+            <div class="game-info">
+
+                <h3>Guess the Jelly</h3>
+
+                <p>
+                    Look at the picture or clip and name the character
+                    and the project it comes from.
+                </p>
+
+                <button class="pink-btn" data-page="guess">
+                    Play now
+                </button>
 
             </div>
 
-        </section>
+        </div>
 
-    </section>
 
-    <!-- GUESS THE JELLY -->
-    <section id="guess" class="page">
+        <div class="game-card">
 
-        <div class="page-heading">
+            <div class="game-cover pink-cover">
 
-            <span>Games</span>
+                <span class="choice-a">A</span>
+                <span class="choice-b">B</span>
 
-            <h1>Guess the Jelly</h1>
+            </div>
 
-            <p>Can you recognise your favourite Jelly?</p>
+            <div class="status-bar">Coming soon</div>
+
+            <div class="game-info">
+
+                <h3>This or That</h3>
+
+                <p>
+                    Two looks, two moments, one choice.
+                    Choose your favourite!
+                </p>
+
+                <button class="pink-btn" data-page="thisorthat">
+                    Vote now
+                </button>
+
+            </div>
 
         </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- THIS OR THAT PAGE -->
+<!-- ================================= -->
+
+<section id="thisorthat" class="page">
+
+    <div class="page-heading">
+
+        <span>GAMES</span>
+
+        <h1>This or That</h1>
+
+        <p>Choose your favourite in each round.</p>
+
+    </div>
+
+    <section class="empty-section">
+
+        <h3>Voting rounds</h3>
 
         <div class="large-empty">
 
-            <span>?</span>
+            <span>♟</span>
 
-            <h4>No quizzes available yet</h4>
+            <h4>No voting rounds yet</h4>
 
-            <p>Check back soon for new challenges!</p>
+            <p>When a new round opens you can vote here.</p>
 
         </div>
 
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="page">
+</section>
 
-        <div class="page-heading">
 
-            <span>OUR LITTLE CORNER</span>
+<!-- ================================= -->
+<!-- GUESS THE JELLY PAGE -->
+<!-- ================================= -->
 
-            <h1>About Jellyverse 💗</h1>
+<section id="guess" class="page">
+
+    <div class="page-heading">
+
+        <span>GAMES</span>
+
+        <h1>Guess the Jelly</h1>
+
+        <p>Can you recognise your favourite Jelly?</p>
+
+    </div>
+
+    <div class="large-empty">
+
+        <span>?</span>
+
+        <h4>No quizzes available yet</h4>
+
+        <p>Check back soon for new challenges!</p>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- ABOUT PAGE -->
+<!-- ================================= -->
+
+<section id="about" class="page">
+
+    <div class="page-heading">
+
+        <span>OUR LITTLE CORNER</span>
+
+        <h1>About Jellyverse 💗</h1>
+
+    </div>
+
+    <div class="large-empty">
+
+        <span>🌸</span>
+
+        <h4>One Jelly. Countless Memories.</h4>
+
+        <p>
+            The Jellyverse is a fan-made community space
+            created by Pakistan Jellies to celebrate Boom
+            through games, memories, creativity and friendship.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- MY ACCOUNT PAGE -->
+<!-- ================================= -->
+
+<section id="account" class="page">
+
+    <div class="page-heading">
+
+        <span>YOUR PERSONAL SPACE</span>
+
+        <h1>My Account</h1>
+
+        <p>Welcome to your Jellyverse profile.</p>
+
+    </div>
+
+    <div class="large-empty">
+
+        <span>👤</span>
+
+        <h4>Welcome, Jelly!</h4>
+
+        <p>Account features will be available soon.</p>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- ADMIN DASHBOARD -->
+<!-- ================================= -->
+
+<section id="admin" class="page">
+
+    <div class="page-heading">
+
+        <span>OWNER AREA</span>
+
+        <h1>Admin Dashboard</h1>
+
+        <p>Manage your Jellyverse community.</p>
+
+    </div>
+
+    <div class="community-grid">
+
+        <div class="community-card"
+             data-page="manage-games"
+             role="button"
+             tabindex="0">
+
+            <h4>🎮 Games</h4>
+
+            <p>Manage community games.</p>
+
+            <button type="button" data-page="manage-games">
+                Manage Games →
+            </button>
 
         </div>
 
-        <div class="large-empty">
+    </div>
 
-            <span>🌸</span>
+</section>
 
-            <h4>One Jelly. Countless Memories.</h4>
+
+<!-- ================================= -->
+<!-- GAMES MANAGEMENT -->
+<!-- ================================= -->
+
+<section id="manage-games" class="page">
+
+    <div class="page-heading">
+
+        <span>ADMIN DASHBOARD</span>
+
+        <h1>Manage Games 🎮</h1>
+
+        <p>Manage all Jellyverse activities from here.</p>
+
+    </div>
+
+    <div class="community-grid">
+
+
+        <!-- THIS OR THAT MANAGEMENT -->
+
+        <div class="community-card">
+
+            <h4>💗 This or That</h4>
 
             <p>
-                The Jellyverse is a fan-made community space
-                created by Pakistan Jellies to celebrate Boom
-                through games, memories, creativity and friendship.
+                Manage voting rounds, questions and pictures.
+            </p>
+
+            <button type="button" data-page="manage-thisorthat">
+                Manage This or That →
+            </button>
+
+        </div>
+
+
+        <!-- GUESS THE JELLY MANAGEMENT -->
+
+        <div class="community-card">
+
+            <h4>🌸 Guess the Jelly</h4>
+
+            <p>
+                Manage quizzes, pictures and questions.
+            </p>
+
+            <button type="button" data-page="manage-guess">
+                Manage Quizzes →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- THIS OR THAT ADMIN PAGE -->
+<!-- ================================= -->
+
+<section id="manage-thisorthat" class="page">
+
+    <div class="page-heading">
+
+        <span>GAME MANAGEMENT</span>
+
+        <h1>Manage This or That 💗</h1>
+
+        <p>Create and manage your voting rounds.</p>
+
+    </div>
+
+    <div class="community-grid">
+
+        <div class="community-card">
+
+            <h4>➕ Add New Round</h4>
+
+            <p>
+                Create new questions and add two pictures
+                for Jellies to choose from.
+            </p>
+
+            <p>
+                Question editor and image uploader
+                will be added here.
             </p>
 
         </div>
 
-    </section>
+    </div>
 
-    <!-- MY ACCOUNT -->
-    <section id="account" class="page">
+</section>
 
-        <div class="page-heading">
 
-            <span>YOUR PERSONAL SPACE</span>
+<!-- ================================= -->
+<!-- GUESS THE JELLY ADMIN PAGE -->
+<!-- ================================= -->
 
-            <h1>My Account</h1>
+<section id="manage-guess" class="page">
 
-            <p>Welcome to your Jellyverse profile.</p>
+    <div class="page-heading">
 
-        </div>
+        <span>GAME MANAGEMENT</span>
 
-        <div class="large-empty">
+        <h1>Manage Guess the Jelly 🌸</h1>
 
-            <span>👤</span>
+        <p>Create and manage your quizzes.</p>
 
-            <h4>Welcome, Jelly!</h4>
+    </div>
 
-            <p>Account features will be available soon.</p>
+    <div class="community-grid">
 
-        </div>
+        <div class="community-card">
 
-    </section>
+            <h4>➕ Add New Quiz</h4>
 
-    <!-- ADMIN DASHBOARD -->
-    <section id="admin" class="page">
+            <p>
+                Create new questions, upload pictures
+                and add correct answers.
+            </p>
 
-        <div class="page-heading">
-
-            <span>OWNER AREA</span>
-
-            <h1>Admin Dashboard</h1>
-
-            <p>Manage your Jellyverse community.</p>
-
-        </div>
-
-        <div class="community-grid">
-
-            <div class="community-card">
-                <h4>🎮 Games</h4>
-                <p>Manage community games.</p>
-            </div>
+            <p>
+                Quiz editor and image uploader
+                will be added here.
+            </p>
 
         </div>
 
-    </section>
+    </div>
+
+</section>
+
 
 </main>
 
+
+<!-- ================================= -->
 <!-- FOOTER -->
+<!-- ================================= -->
+
 <footer>
 
-    <p>One Jelly. Countless Memories. Endless Reasons to Celebrate.</p>
+    <p>
+        One Jelly. Countless Memories.
+        Endless Reasons to Celebrate.
+    </p>
 
     <small>
         A little fan-made community space by Pakistan Jellies.
@@ -400,6 +609,7 @@
     </small>
 
 </footer>
+
 
 <script src="script.js"></script>
 
